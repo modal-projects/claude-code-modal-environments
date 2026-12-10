@@ -111,15 +111,13 @@ def platform(monkeypatch):
     monkeypatch.setattr(app, "SIDECAR_SECRET_NAMES", ["claude-code-modal"])
     monkeypatch.setattr(app, "PLAYGROUND_ENVIRONMENT", "claude-code-playground")
 
-    def example_api(app_name, function_name, *, environment_name):
-        assert (app_name, function_name, environment_name) == (
-            "claude-code-example-api",
-            "hello",
-            "claude-code-playground",
-        )
-        return SimpleNamespace(get_web_url=lambda: "https://example.modal.run")
+    # Deploying resolved the playground API; provisioning only passes it on.
+    monkeypatch.setattr(app, "API_HOST", "example.modal.run")
 
-    monkeypatch.setattr(app.modal.Function, "from_name", example_api)
+    def unexpected_lookup(*args, **kwargs):
+        pytest.fail("Provisioning must not look up another environment")
+
+    monkeypatch.setattr(app.modal.Function, "from_name", unexpected_lookup)
     monkeypatch.setattr(app, "state", p.state)
     monkeypatch.setattr(app, "sandbox_image", Image("im-base"))
     p.reopened_images = []
@@ -177,12 +175,8 @@ def test_creates_once_records_before_release_and_never_stores_token(platform):
 def test_start_and_resume_without_modal_playground(platform, monkeypatch, names):
     p = platform
     monkeypatch.setattr(app, "PLAYGROUND_ENVIRONMENT", None)
+    monkeypatch.setattr(app, "API_HOST", "")
     monkeypatch.setattr(app, "SIDECAR_SECRET_NAMES", names)
-
-    def unexpected_api_lookup(*args, **kwargs):
-        pytest.fail("Hosting Claude must not require a playground API")
-
-    monkeypatch.setattr(app.modal.Function, "from_name", unexpected_api_lookup)
     assert p.run(order())["status"] == "released"
     p.sandboxes["sb-1"].exit_code = 0
     assert p.run(order(2))["status"] == "released"

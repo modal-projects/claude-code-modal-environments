@@ -9,8 +9,8 @@ the runtime and helps with debugging.
 
 | Component | Modal primitive | Job |
 | --- | --- | --- |
-| [Orchestrator](../src/app.py#L250) | Cls (`@app.cls`) | Stays warm, receives Claude assignments, and queues provisioning. |
-| [Provisioning](../src/app.py#L79) | Function (`@app.function`) | Creates or resumes a sandbox and starts its sidecar. |
+| [Orchestrator](../src/app.py#L253) | Cls (`@app.cls`) | Stays warm, receives Claude assignments, and queues provisioning. |
+| [Provisioning](../src/app.py#L93) | Function (`@app.function`) | Creates or resumes a sandbox and starts its sidecar. |
 | [Sandbox](../src/sandbox.py) | Sandbox | Runs Claude and holds the conversation's files. |
 | [Sidecar](../src/Caddyfile) | Sandbox Sidecar | Runs Caddy to forward API requests and add credentials. |
 
@@ -32,6 +32,10 @@ the right sandbox. Reservations prevent duplicate creation.
 When a conversation resumes, provisioning waits for the previous sandbox to exit
 and starts a replacement from its filesystem snapshot. It supplies a fresh Claude
 token and starts a new sidecar.
+
+Provisioning reads nothing from the playground: deploying resolves the example
+API's address and passes it to each sidecar. Both environments can therefore be
+restricted, and the API's address changes only when you deploy.
 
 The snapshot keeps project files and installed packages. The startup script,
 `src/sandbox.py`, comes from the **current deployment**, so fixes to how Claude is
