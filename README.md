@@ -105,8 +105,8 @@ uv run modal environment create --restricted claude-code-playground
 
 **Give Claude access.** Use a
 [service user](https://modal.com/docs/guide/service-users) to limit SDK access
-to specific environments. This requires a shared Team or Enterprise workspace.
-Otherwise, create a dedicated API token in
+to specific environments. Creating one requires workspace owner or manager
+privileges. Otherwise, create a dedicated API token in
 [Modal token settings](https://modal.com/settings/tokens); it will have your
 own access.
 
