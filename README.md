@@ -73,12 +73,12 @@ Edit the code, then run `uv run modal deploy src/app.py` again.
 
 | Change | Edit here |
 | --- | --- |
-| CPU, memory, GPU | [Sandbox resources](src/app.py#L181): CPU and memory use Modal defaults with bursting; `gpu=None`. Try `gpu="T4"`. |
+| CPU, memory, GPU | [Sandbox resources](src/app.py#L183): CPU and memory use Modal defaults with bursting; `gpu=None`. Try `gpu="T4"`. |
 | Packages or Modal SDK installation | [Sandbox image](src/images.py#L25) |
 | Claude version | [Version and checksum](src/images.py#L7) |
 | Let Claude build and run Modal apps | [Optional playground](#optional-work-on-a-modal-codebase) |
 | APIs and credentials | [Add another API](#add-another-api) |
-| Allowed network destinations | [Network allowlist](src/app.py#L191) |
+| Allowed network destinations | [Network allowlist](src/app.py#L190) |
 
 **Package changes need a new conversation.** Resumed conversations keep their
 saved filesystem. Resource and sidecar changes apply on the next sandbox launch.
@@ -100,8 +100,6 @@ uv run modal environment create --restricted claude-code-playground
 > once running, that app reaches any *unrestricted* environment in the
 > workspace, including ones the token cannot
 > ([cross-environment behavior](https://modal.com/docs/guide/rbac#cross-environment-behavior-for-app-and-task-identities)).
-> Restricted environments refuse it, and an environment is not restricted unless
-> it was created that way.
 
 **Give Claude access.** Use a
 [service user](https://modal.com/docs/guide/service-users) to limit SDK access
