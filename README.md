@@ -89,6 +89,14 @@ The infrastructure hosting Claude stays in your chosen deployment environment.
 uv run modal environment create claude-code-playground
 ```
 
+> **Restrict your other environments.** As of 2026, scoping the token limits the
+> Modal commands Claude runs itself. It does not limit an app Claude deploys:
+> once running, that app reaches any *unrestricted* environment in the
+> workspace, including ones the token cannot
+> ([cross-environment behavior](https://modal.com/docs/guide/rbac#cross-environment-behavior-for-app-and-task-identities)).
+> Restricted environments refuse it, and an environment is not restricted unless
+> it was created that way.
+
 **Give Claude access.** Create a dedicated API token in
 [Modal token settings](https://modal.com/settings/tokens). To limit SDK access to
 the playground, use a [service user](https://modal.com/docs/guide/service-users)
