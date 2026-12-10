@@ -111,7 +111,6 @@ def platform(monkeypatch):
     monkeypatch.setattr(app, "SIDECAR_SECRET_NAMES", ["claude-code-modal"])
     monkeypatch.setattr(app, "PLAYGROUND_ENVIRONMENT", "claude-code-playground")
 
-    # Deploying resolved the playground API; provisioning only passes it on.
     monkeypatch.setattr(app, "API_HOST", "example.modal.run")
 
     def unexpected_lookup(*args, **kwargs):
