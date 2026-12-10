@@ -179,7 +179,6 @@ def provision(order):
             image=image.add_local_file(SANDBOX_SCRIPT, SANDBOX_PATH),
             gpu=None,  # e.g. "T4" or "L4"
             timeout=3600,
-            idle_timeout=300,
             workdir="/workspace",
             include_oidc_identity_token=False,
             experimental_options={"enable_exit_snapshot": True},

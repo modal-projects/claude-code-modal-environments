@@ -72,7 +72,7 @@ Edit the code, then run `uv run modal deploy src/app.py` again.
 | Claude version | [Version and checksum](src/images.py#L7) |
 | Let Claude build and run Modal apps | [Optional playground](#optional-work-on-a-modal-codebase) |
 | APIs and credentials | [Add another API](#add-another-api) |
-| Allowed network destinations | [Network allowlist](src/app.py#L188) |
+| Allowed network destinations | [Network allowlist](src/app.py#L187) |
 
 **Package changes need a new conversation.** Resumed conversations keep their
 saved filesystem. Resource and sidecar changes apply on the next sandbox launch.
