@@ -33,9 +33,10 @@ When a conversation resumes, provisioning waits for the previous sandbox to exit
 and starts a replacement from its filesystem snapshot. It supplies a fresh Claude
 token and starts a new sidecar.
 
-Provisioning reads nothing from the playground: deploying resolves the example
-API's address and passes it to each sidecar. Both environments can therefore be
-restricted, and the API's address changes only when you deploy.
+Deploying the hosting app resolves the example API's address and passes it to
+each sidecar, so provisioning does not need access to the playground. Both
+environments can be restricted. If the API's address changes, redeploy the
+hosting app to update it.
 
 The snapshot keeps project files and installed packages. The startup script,
 `src/sandbox.py`, comes from the **current deployment**, so fixes to how Claude is

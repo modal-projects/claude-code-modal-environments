@@ -57,7 +57,7 @@ if modal.is_local():
     build(APP_NAME)
     DEPLOYMENT_ID = secrets.token_hex(6)
     print(f"Deployment ID: {DEPLOYMENT_ID}")
-    # Resolved here, so provisioning never reaches into the playground.
+    # Restricted playgrounds reject API lookups from the hosting environment.
     API_HOST = ""
     if PLAYGROUND_ENVIRONMENT:
         API_HOST = (

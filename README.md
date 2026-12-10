@@ -32,8 +32,8 @@ uv run modal environment create --restricted claude-code
 export MODAL_ENVIRONMENT=claude-code
 ```
 
-An existing environment works too; restrict it, or accept that other
-environments can read what this one holds.
+You can use an existing environment instead, but other environments can read
+it unless it is restricted.
 
 Keep this terminal open for the remaining commands. `MODAL_ENVIRONMENT` selects
 the deployment environment for this terminal session.
@@ -104,22 +104,21 @@ uv run modal environment create --restricted claude-code-playground
 > it was created that way.
 
 **Give Claude access.** Use a
-[service user](https://modal.com/docs/guide/service-users), which limits SDK
-access to the environments you grant it. Service users require a shared Team or
-Enterprise workspace; without one, create a dedicated API token in
-[Modal token settings](https://modal.com/settings/tokens) instead, which carries
-your own access.
+[service user](https://modal.com/docs/guide/service-users) to limit SDK access
+to specific environments. This requires a shared Team or Enterprise workspace.
+Otherwise, create a dedicated API token in
+[Modal token settings](https://modal.com/settings/tokens); it will have your
+own access.
 
 ```sh
 uv run modal workspace service-users create claude-code
 uv run modal workspace service-users set-role claude-code claude-code-playground contributor
 ```
 
-Keep the token ID and secret from the first command. A service user
-[starts with no access](https://modal.com/docs/guide/service-users)
-to any environment, so
+Save the token ID and secret from the first command. New service users have no
+environment access. The
 [`set-role`](https://modal.com/docs/cli/latest/workspace#modal-workspace-service-users-set-role)
-is what lets Claude use the playground.
+command grants Contributor access to the playground.
 
 The playground also includes a protected example API to demonstrate HTTP
 credential injection. Create its [proxy token](https://modal.com/docs/guide/webhook-proxy-auth):
