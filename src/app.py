@@ -57,10 +57,9 @@ if modal.is_local():
     build(APP_NAME)
     DEPLOYMENT_ID = secrets.token_hex(6)
     print(f"Deployment ID: {DEPLOYMENT_ID}")
-    # Restricted playgrounds reject API lookups from the hosting environment.
-    API_HOST = ""
+    EXAMPLE_API_HOST = ""
     if PLAYGROUND_ENVIRONMENT:
-        API_HOST = (
+        EXAMPLE_API_HOST = (
             modal.Function.from_name(
                 "claude-code-example-api", "hello", environment_name=PLAYGROUND_ENVIRONMENT
             )
@@ -69,7 +68,7 @@ if modal.is_local():
         )
 else:
     DEPLOYMENT_ID = os.environ["CLAUDE_DEPLOYMENT_ID"]
-    API_HOST = os.environ["CLAUDE_API_HOST"]
+    EXAMPLE_API_HOST = os.environ["CLAUDE_EXAMPLE_API_HOST"]
 orchestrator_image = modal.Image.from_name("claude-code-orchestrator").add_local_python_source(
     "orchestrator", "spawn_runner", "sandbox"
 )
@@ -84,7 +83,7 @@ claude_environment = modal.Secret.from_name(
 runtime_env = {
     "APP_NAME": APP_NAME,
     "CLAUDE_DEPLOYMENT_ID": DEPLOYMENT_ID,
-    "CLAUDE_API_HOST": API_HOST,
+    "CLAUDE_EXAMPLE_API_HOST": EXAMPLE_API_HOST,
 }
 
 
@@ -161,7 +160,7 @@ def provision(order):
         sidecar_secrets = [modal.Secret.from_name(name) for name in SIDECAR_SECRET_NAMES]
         for secret in sidecar_secrets:
             secret.hydrate()
-        sidecar_env = {"CLAUDE_API_HOST": API_HOST} if API_HOST else {}
+        sidecar_env = {"CLAUDE_EXAMPLE_API_HOST": EXAMPLE_API_HOST} if EXAMPLE_API_HOST else {}
         stage = "claim"
         if not state.put(order_key, {"session_uuid": order["session_uuid"]}, skip_if_exists=True):
             return report("duplicate_order")

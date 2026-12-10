@@ -111,7 +111,7 @@ def platform(monkeypatch):
     monkeypatch.setattr(app, "SIDECAR_SECRET_NAMES", ["claude-code-modal"])
     monkeypatch.setattr(app, "PLAYGROUND_ENVIRONMENT", "claude-code-playground")
 
-    monkeypatch.setattr(app, "API_HOST", "example.modal.run")
+    monkeypatch.setattr(app, "EXAMPLE_API_HOST", "example.modal.run")
 
     def unexpected_lookup(*args, **kwargs):
         pytest.fail("Provisioning must not look up another environment")
@@ -174,7 +174,7 @@ def test_creates_once_records_before_release_and_never_stores_token(platform):
 def test_start_and_resume_without_modal_playground(platform, monkeypatch, names):
     p = platform
     monkeypatch.setattr(app, "PLAYGROUND_ENVIRONMENT", None)
-    monkeypatch.setattr(app, "API_HOST", "")
+    monkeypatch.setattr(app, "EXAMPLE_API_HOST", "")
     monkeypatch.setattr(app, "SIDECAR_SECRET_NAMES", names)
     assert p.run(order())["status"] == "released"
     p.sandboxes["sb-1"].exit_code = 0
@@ -305,7 +305,7 @@ def test_only_sidecar_receives_named_secrets_on_start_and_resume(platform, monke
         assert options["env"]["CLAUDE_MODAL_ENVIRONMENT"] == "claude-code-playground"
         sidecar = p.sidecars[number - 1]
         assert [secret.name for secret in sidecar["secrets"]] == names
-        assert sidecar["env"] == {"CLAUDE_API_HOST": "example.modal.run"}
+        assert sidecar["env"] == {"CLAUDE_EXAMPLE_API_HOST": "example.modal.run"}
         sandbox_id = f"sb-{number}"
         assert p.events.index(("sidecar", sandbox_id)) < p.events.index(("ready", sandbox_id))
         assert p.events.index(("ready", sandbox_id)) < p.events.index(("release", sandbox_id))
