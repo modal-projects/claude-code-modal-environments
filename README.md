@@ -21,13 +21,19 @@ You need:
 
 **On your computer**, open a terminal in this repository's root directory.
 Replace `<...>` placeholders with your values throughout this guide.
-Choose an existing Modal environment for the app and its Secrets:
+Create a [restricted environment](https://modal.com/docs/guide/rbac#setting-up-restricted-environments)
+for the app and its Secrets, so that apps in other environments cannot reach
+them:
 
 ```sh
 uv sync --locked
 uv run modal setup
-export MODAL_ENVIRONMENT='<deployment-environment>'
+uv run modal environment create --restricted claude-code
+export MODAL_ENVIRONMENT=claude-code
 ```
+
+You can use an existing environment instead, but other environments can read
+it unless it is restricted.
 
 Keep this terminal open for the remaining commands. `MODAL_ENVIRONMENT` selects
 the deployment environment for this terminal session.
@@ -67,12 +73,12 @@ Edit the code, then run `uv run modal deploy src/app.py` again.
 
 | Change | Edit here |
 | --- | --- |
-| CPU, memory, GPU | [Sandbox resources](src/app.py#L180): CPU and memory use Modal defaults with bursting; `gpu=None`. Try `gpu="T4"`. |
+| CPU, memory, GPU | [Sandbox resources](src/app.py#L182): CPU and memory use Modal defaults with bursting; `gpu=None`. Try `gpu="T4"`. |
 | Packages or Modal SDK installation | [Sandbox image](src/images.py#L25) |
 | Claude version | [Version and checksum](src/images.py#L7) |
 | Let Claude build and run Modal apps | [Optional playground](#optional-work-on-a-modal-codebase) |
 | APIs and credentials | [Add another API](#add-another-api) |
-| Allowed network destinations | [Network allowlist](src/app.py#L187) |
+| Allowed network destinations | [Network allowlist](src/app.py#L189) |
 
 **Package changes need a new conversation.** Resumed conversations keep their
 saved filesystem. Resource and sidecar changes apply on the next sandbox launch.
@@ -86,7 +92,7 @@ The infrastructure hosting Claude stays in your chosen deployment environment.
 **Create the playground** in the same Modal workspace:
 
 ```sh
-uv run modal environment create claude-code-playground
+uv run modal environment create --restricted claude-code-playground
 ```
 
 > **Restrict your other environments.** As of 2026, scoping the token limits the
@@ -94,14 +100,23 @@ uv run modal environment create claude-code-playground
 > once running, that app reaches any *unrestricted* environment in the
 > workspace, including ones the token cannot
 > ([cross-environment behavior](https://modal.com/docs/guide/rbac#cross-environment-behavior-for-app-and-task-identities)).
-> Restricted environments refuse it, and an environment is not restricted unless
-> it was created that way.
 
-**Give Claude access.** Create a dedicated API token in
-[Modal token settings](https://modal.com/settings/tokens). To limit SDK access to
-the playground, use a [service user](https://modal.com/docs/guide/service-users)
-with **Contributor** access to `claude-code-playground`. Service users require
-a shared Team or Enterprise workspace.
+**Give Claude access.** Use a
+[service user](https://modal.com/docs/guide/service-users) to limit SDK access
+to specific environments. Creating one requires workspace owner or manager
+privileges. Otherwise, create a dedicated API token in
+[Modal token settings](https://modal.com/settings/tokens); it will have your
+own access.
+
+```sh
+uv run modal workspace service-users create claude-code
+uv run modal workspace service-users set-role claude-code claude-code-playground contributor
+```
+
+Save the token ID and secret from the first command. New service users have no
+environment access. The
+[`set-role`](https://modal.com/docs/cli/latest/workspace#modal-workspace-service-users-set-role)
+command grants Contributor access to the playground.
 
 The playground also includes a protected example API to demonstrate HTTP
 credential injection. Create its [proxy token](https://modal.com/docs/guide/webhook-proxy-auth):

@@ -9,8 +9,8 @@ the runtime and helps with debugging.
 
 | Component | Modal primitive | Job |
 | --- | --- | --- |
-| [Orchestrator](../src/app.py#L250) | Cls (`@app.cls`) | Stays warm, receives Claude assignments, and queues provisioning. |
-| [Provisioning](../src/app.py#L79) | Function (`@app.function`) | Creates or resumes a sandbox and starts its sidecar. |
+| [Orchestrator](../src/app.py#L252) | Cls (`@app.cls`) | Stays warm, receives Claude assignments, and queues provisioning. |
+| [Provisioning](../src/app.py#L90) | Function (`@app.function`) | Creates or resumes a sandbox and starts its sidecar. |
 | [Sandbox](../src/sandbox.py) | Sandbox | Runs Claude and holds the conversation's files. |
 | [Sidecar](../src/Caddyfile) | Sandbox Sidecar | Runs Caddy to forward API requests and add credentials. |
 
