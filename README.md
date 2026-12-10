@@ -21,8 +21,9 @@ You need:
 
 **On your computer**, open a terminal in this repository's root directory.
 Replace `<...>` placeholders with your values throughout this guide.
-Create a restricted environment for the app and its Secrets, so that apps in
-other environments cannot reach them:
+Create a [restricted environment](https://modal.com/docs/guide/rbac#setting-up-restricted-environments)
+for the app and its Secrets, so that apps in other environments cannot reach
+them:
 
 ```sh
 uv sync --locked
@@ -114,9 +115,11 @@ uv run modal workspace service-users create claude-code
 uv run modal workspace service-users set-role claude-code claude-code-playground contributor
 ```
 
-Keep the token ID and secret from the first command. A service user starts with
-no access to any environment, so the second command is what lets Claude use the
-playground.
+Keep the token ID and secret from the first command. A service user
+[starts with no access](https://modal.com/docs/guide/service-users)
+to any environment, so
+[`set-role`](https://modal.com/docs/cli/latest/workspace#modal-workspace-service-users-set-role)
+is what lets Claude use the playground.
 
 The playground also includes a protected example API to demonstrate HTTP
 credential injection. Create its [proxy token](https://modal.com/docs/guide/webhook-proxy-auth):
