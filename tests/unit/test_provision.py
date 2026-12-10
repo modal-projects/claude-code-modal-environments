@@ -305,7 +305,7 @@ def test_only_sidecar_receives_named_secrets_on_start_and_resume(platform, monke
         assert options["env"]["CLAUDE_MODAL_ENVIRONMENT"] == "claude-code-playground"
         sidecar = p.sidecars[number - 1]
         assert [secret.name for secret in sidecar["secrets"]] == names
-        assert sidecar["env"] == {"CLAUDE_EXAMPLE_API_HOST": "example.modal.run"}
+        assert sidecar["env"] == {"EXAMPLE_API_HOST": "example.modal.run"}
         sandbox_id = f"sb-{number}"
         assert p.events.index(("sidecar", sandbox_id)) < p.events.index(("ready", sandbox_id))
         assert p.events.index(("ready", sandbox_id)) < p.events.index(("release", sandbox_id))

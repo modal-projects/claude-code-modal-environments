@@ -19,10 +19,10 @@
 }
 
 :8080 {
-	@example_api expression `{env.CLAUDE_EXAMPLE_API_HOST} != ""`
+	@example_api expression `{env.EXAMPLE_API_HOST} != ""`
 	handle @example_api {
-		reverse_proxy {env.CLAUDE_EXAMPLE_API_HOST}:443 {
-			header_up Host {env.CLAUDE_EXAMPLE_API_HOST}
+		reverse_proxy {env.EXAMPLE_API_HOST}:443 {
+			header_up Host {env.EXAMPLE_API_HOST}
 			header_up -Authorization
 			header_up Modal-Key "{env.CLAUDE_MODAL_PROXY_TOKEN_ID}"
 			header_up Modal-Secret "{env.CLAUDE_MODAL_PROXY_TOKEN_SECRET}"
